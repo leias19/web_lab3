@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui">
+<h:head>
+    <title>Web lab 3</title>
+    <h:outputStylesheet name="css/styles.css"/>
+    <h:outputScript name="js/clock.js"/>
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: white;
+            color: powderblue;
+        }
+
+        h1, h2, h3 {
+            color: black;
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            margin-top: 20px;
+            margin-bottom: 15px;
+        }
+
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+            color: black;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        table th, table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+        }
+
+        table th {
+            background-color: black;
+            color: white;
+            font-weight: bold;
+        }
+
+        table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        table tr:hover {
+            background-color: #ddd;
+        }
+
+        .main-panel {
+            padding: 20px;
+            text-align: center;
+            background-color: #ecf0f1;
+            border-radius: 8px;
+            margin: 20px auto;
+            max-width: 600px;
+        }
+
+        .header-panel {
+            background-color: cornflowerblue;
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .main-panel {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .btn-big {
+            background-color: cornflowerblue;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-big:hover {
+            background-color:blue;
+            color: white;
+        }
+    </style>
+</h:head>
+<h:body>
+    <h:form>
+        <p:panel header="Добро пожаловать :)" styleClass="header-panel">
+            <h1>Веб 3</h1>
+            <h:outputText value="Вариант 911 | Казанцева Елизавета Константиновна | P3222" /><br/>
+            <h:outputText class="clock" value="" /><br/>
+        </p:panel>
+
+        <p:panel styleClass="main-panel">
+            <div class="btn-big">
+                <h:link value="Перейти к приложению" outcome="main" styleClass="back-link"/>
+            </div>
+        </p:panel>
+    </h:form>
+</h:body>
+</html>

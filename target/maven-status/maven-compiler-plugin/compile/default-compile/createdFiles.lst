@@ -1,0 +1,10 @@
+beans/PointBean.class
+db/ResultDAO.class
+mBeans/ClickIntervalMBean.class
+mBeans/AttemptStatsMBean.class
+entity/Result.class
+beans/ResultBean.class
+util/AreaChecker.class
+mBeans/AttemptStats.class
+mBeans/ClickInterval.class
+mBeans/MBeanRegistry.class

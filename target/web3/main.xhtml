@@ -1,0 +1,295 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+<h:head>
+    <title>Lab 3</title>
+    <h:outputScript name="js/graph.js"/>
+    <h:outputScript name="js/validation.js"/>
+    <p:link href="style.css" rel="stylesheet" type="text/css"/>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: white;
+            color: black;
+        }
+
+        .container {
+            width: 80%;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: white;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            margin-top: 30px;
+        }
+
+        /* Заголовки */
+        h1, h2, h3 {
+            color: black;
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            margin-top: 20px;
+            margin-bottom: 15px;
+        }
+
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+            color: black;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid white;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        .btn-submit {
+            background-color: cornflowerblue;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 14px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-submit:hover {
+            background-color: blue;
+        }
+
+        .error-message {
+            color: red;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+
+        .resultTable,
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        table th, table td {
+            border: 1px solid powderblue;
+            padding: 8px;
+            text-align: center;
+        }
+
+        table th {
+            background-color: cornflowerblue;
+            color: white;
+            font-weight: bold;
+        }
+
+        table tr:nth-child(even) {
+            background-color: white;
+        }
+
+        table tr:hover {
+            background-color: powderblue;
+        }
+
+        .graph {
+            margin-top: 20px;
+            padding: 10px;
+            text-align: center;
+            border-radius: 5px;
+            color: white;
+        }
+
+    </style>
+</h:head>
+<h:body>
+    <div class="container">
+        <h1>LAB 3</h1>
+
+        <h:form id="form" styleClass="form-container">
+
+
+            <h:outputLabel for="x" value="Координата X (-5 ... 3):" />
+            <h:inputText id="x"
+                         value="#{pointBean.x}"
+                         required="true"
+                         styleClass="input-field inputX"
+                         maxlength="5"
+                         onkeydown="return event.keyCode !== 32 &amp;&amp; event.keyCode !== 13;">
+                <f:validateDoubleRange minimum="-5" maximum="3"/>
+            </h:inputText>
+
+
+            <h:outputLabel value="Координата Y:" />
+            <h:inputHidden value="#{pointBean.y}" id="y" />
+            <h:outputText id="selected-y-value" value="#{pointBean.y}" styleClass="selected-y-value" />
+            <div class="button-group">
+                <h:commandButton value="-3"
+                                 action="#{pointBean.setY(-3)}"
+                                 styleClass="btn-y"
+                                 type="button"
+                                 onclick="updateYValue(-3);">
+                    <f:ajax render="selected-y-value" />
+                </h:commandButton>
+                <h:commandButton value="-2"
+                                 action="#{pointBean.setY(-2)}"
+                                 styleClass="btn-y"
+                                 type="button"
+                                 onclick="updateYValue(-2);">
+                    <f:ajax render="selected-y-value" />
+                </h:commandButton>
+                <h:commandButton value="-1"
+                                 action="#{pointBean.setY(-1)}"
+                                 styleClass="btn-y"
+                                 type="button"
+                                 onclick="updateYValue(-1);">
+                    <f:ajax render="selected-y-value" />
+                </h:commandButton>
+                <h:commandButton value="0"
+                                 action="#{pointBean.setY(0)}"
+                                 styleClass="btn-y"
+                                 type="button"
+                                 onclick="updateYValue(0);">
+                    <f:ajax render="selected-y-value" />
+                </h:commandButton>
+                <h:commandButton value="1"
+                                 action="#{pointBean.setY(1)}"
+                                 styleClass="btn-y"
+                                 type="button"
+                                 onclick="updateYValue(1);">
+                    <f:ajax render="selected-y-value" />
+                </h:commandButton>
+                <h:commandButton value="2"
+                                 action="#{pointBean.setY(2)}"
+                                 styleClass="btn-y"
+                                 type="button"
+                                 onclick="updateYValue(2);">
+                    <f:ajax render="selected-y-value" />
+                </h:commandButton>
+                <h:commandButton value="3"
+                                 action="#{pointBean.setY(3)}"
+                                 styleClass="btn-y"
+                                 type="button"
+                                 onclick="updateYValue(3);">
+                    <f:ajax render="selected-y-value" />
+                </h:commandButton>
+                <h:commandButton value="4"
+                                 action="#{pointBean.setY(4)}"
+                                 styleClass="btn-y"
+                                 type="button"
+                                 onclick="updateYValue(4);">
+                    <f:ajax render="selected-y-value" />
+                </h:commandButton>
+                <h:commandButton value="5"
+                                 action="#{pointBean.setY(5)}"
+                                 styleClass="btn-y"
+                                 type="button"
+                                 onclick="updateYValue(5);">
+                    <f:ajax render="selected-y-value" />
+                </h:commandButton>
+
+            </div>
+
+
+            <h:inputHidden value="#{pointBean.r}" id="r"/>
+            <h:outputLabel value="Радиус R:" />
+            <div class="checkbox-group">
+                <ui:repeat value="#{pointBean.RValues}" var="value">
+                    <div class="checkbox-wrapper">
+                        <label>
+                            <h:selectBooleanCheckbox value="#{pointBean.checkboxesR[value]}" styleClass="checkbox-r"
+                                                     onchange="updateRadioCheckboxes(this, '#{value}'); graphInit();">
+                                <f:ajax event="change"
+                                        listener="#{pointBean.onCheckboxChange(value)}"
+                                        render="r_checkboxes plot-canvas resultTable"/>
+                            </h:selectBooleanCheckbox>
+                            #{value}
+                        </label>
+                    </div>
+                </ui:repeat>
+            </div>
+
+            <script type="text/javascript">
+                function updateRadioCheckboxes(selectedCheckbox, value) {
+                    const checkboxes = document.querySelectorAll('.checkbox-r');
+                    checkboxes.forEach(checkbox => {
+                        if (checkbox !== selectedCheckbox) {
+                            checkbox.checked = false;
+                        }
+                    });
+
+                    updateHiddenR(value, selectedCheckbox);
+                }
+
+                function updateHiddenR(value, checkbox) {
+                    const rInputHidden = document.getElementById("form:r");
+                    if (checkbox.checked) {
+                        rInputHidden.value = value;
+                    }
+                }
+                function updateYValue(value) {
+                    const yInput = document.getElementById("form:y");
+                    yInput.value = value;
+                }
+            </script>
+
+            <h:messages id="errors" globalOnly="true" styleClass="error-message"/>
+            <div id="error-message2" class="error-message"></div>
+
+            <h:commandButton value="Проверить" id="submit" styleClass="btn-submit" onclick="return validateForm();" >
+                <f:ajax execute="@form" listener="#{pointBean.checkPoint()}" render="resultTable errors"
+                        onevent="onAjax"/>
+            </h:commandButton>
+
+        </h:form>
+
+        <div class="graph">
+            <canvas id="plot-canvas" width="500" height="500"></canvas>
+        </div>
+
+        <h2>Результаты</h2>
+        <h:dataTable value="#{resultBean.results}" var="result" id="resultTable" styleClass="resultTable">
+            <h:column>
+                <f:facet name="header">X</f:facet>
+                #{result.x}
+            </h:column>
+            <h:column>
+                <f:facet name="header">Y</f:facet>
+                #{result.y}
+            </h:column>
+            <h:column>
+                <f:facet name="header">R</f:facet>
+                #{result.r}
+            </h:column>
+            <h:column>
+                <f:facet name="header">Результат</f:facet>
+                #{result.inArea ? 'Попало' : 'Вне области :('}
+            </h:column>
+        </h:dataTable>
+
+        <h:link value="Назад" outcome="hello" styleClass="back-link"/>
+    </div>
+
+</h:body>
+
+</html>
